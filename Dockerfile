@@ -7,12 +7,13 @@ WORKDIR /usr/src/app
 # Copy package files and install dependencies
 # A separate step to leverage Docker cache
 COPY package.json package-lock.json ./
+ENV YOUTUBE_DL_SKIP_PYTHON_CHECK=1
 RUN npm install
 
 # Copy source code and build
 COPY . .
 # This script runs 'tsc' based on your package.json and tsconfig.json
-RUN npm run build 
+RUN npm run build
 
 # ------------------------------------
 # 2. PRODUCTION STAGE: Runs the compiled JS
@@ -22,6 +23,7 @@ WORKDIR /usr/src/app
 
 # Copy only package files needed for runtime dependency check
 COPY package.json package-lock.json ./
+ENV YOUTUBE_DL_SKIP_PYTHON_CHECK=1
 # Only install production dependencies
 RUN npm install --only=production
 

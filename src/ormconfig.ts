@@ -14,20 +14,23 @@ const isCompiled = __filename.endsWith('.js');
 const options: DataSourceOptions = {
     type: 'mysql',
     host: process.env.MYSQL_HOST || 'db',
-    port: parseInt(process.env.MYSQL_PORT || '3306'),
+    port: parseInt(process.env.MYSQL_PORT || '3321'),
     username: process.env.MYSQL_USER || 'root',
-    password: process.env.MYSQL_PASSWORD || 'root',
+    password: process.env.MYSQL_PASSWORD || 'erpai123',
     database: process.env.MYSQL_DATABASE || 'erpaidb',
     
-    // Entities - use appropriate path based on whether code is compiled
+    // Entities - use absolute paths to prevent misinterpretation
     entities: isCompiled
-        ? [path.join(__dirname, 'entities', '*.js')]
-        : [path.join(__dirname, 'entities', '*.ts')],
+        ? [path.resolve(__dirname, 'entities', '*.js')]
+        : [path.resolve(__dirname, 'entities', '*.ts')],
     
-    // Migrations - use appropriate path based on whether code is compiled
+    // Migrations - use absolute paths to prevent misinterpretation
     migrations: isCompiled
-        ? [path.join(__dirname, 'migrations', '*.js')]
-        : [path.join(__dirname, 'migrations', '*.ts')],
+        ? [path.resolve(__dirname, 'migrations', '*.js')]
+        : [path.resolve(__dirname, 'migrations', '*.ts')],
+
+    // Explicitly set migrations table name to prevent inference issues
+    migrationsTableName: 'migrations',
 
     // Synchronization (Setting this to true is DANGEROUS in production! Use migrations instead.)
     synchronize: false, 
