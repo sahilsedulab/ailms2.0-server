@@ -1,0 +1,62 @@
+------------------------------------
+
+1. DEPENDENCIES & BUILD OUTPUT
+
+------------------------------------
+
+/node_modules
+dist
+/npm-debug.log
+/yarn-error.log
+package-lock.json
+TEAM_SETUP_GUIDE.md
+setup.bat
+
+# Logs
+logs/
+*.log
+
+# Uploads (user-generated content)
+uploads/
+!uploads/.gitkeep
+------------------------------------
+
+2. SECRETS & ENVIRONMENT FILES
+
+------------------------------------
+
+Crucial: Never commit credentials or environment variables!
+
+.env
+.env.example
+.env.local
+.env.*.local
+.env.docker
+ # Your specific Docker environment file
+
+------------------------------------
+
+3. DOCKER FILES (Local/Temporary)
+
+------------------------------------
+
+Ignore Docker artifacts and persistent volumes data
+
+/volume
+/volumes
+/postgres_data
+*.pem
+*.key
+.env
+
+------------------------------------
+
+4. OS & IDE ARTIFACTS
+
+------------------------------------
+
+.DS_Store           # macOS system file
+Thumbs.db           # Windows system file
+.idea/              # IntelliJ/WebStorm
+.vscode/            # VS Code settings (optional, sometimes useful to share)
+*.sublime-workspace

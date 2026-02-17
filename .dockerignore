@@ -1,0 +1,13 @@
+# Dependencies and Builds
+node_modules
+dist
+
+# Environment and Config
+.env
+npm-debug.log
+yarn-error.log
+
+# IDE and System files
+.git
+.gitignore
+.DS_Store

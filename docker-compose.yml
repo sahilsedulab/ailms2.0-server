@@ -1,0 +1,42 @@
+services:
+  # 1. MySQL Database Service
+  db:
+    image: mysql:8.0
+    container_name: erpai-mysql_db
+    restart: always
+    env_file:
+      - .env.docker
+    volumes:
+      # Use a named volume for persistent database data storage
+      - mysql_data:/var/lib/mysql
+    ports:
+      # Optional: Map the host port for external access (e.g., MySQL Workbench)
+      - "3307:3306"
+    command: --default-authentication-plugin=mysql_native_password
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+
+  # 2. Node.js/Express Backend App Service
+  app:
+    build: . # Look for the Dockerfile in the current directory
+    container_name: erpaiserver
+    restart: always
+    env_file:
+      - .env.docker # Use Docker-specific environment variables
+    ports:
+      # Map the application port (Host:Container)
+      - "3000:3000"
+    volumes:
+      - ./uploads:/usr/src/app/uploads 
+      - /usr/src/app/node_modules 
+    depends_on:
+      db:
+        condition: service_healthy 
+
+volumes:
+  # Define the named volume for MySQL persistence
+  mysql_data:
