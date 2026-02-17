@@ -22,7 +22,6 @@ export class VivaSchedule {
     id!: string;
 
     // Faculty who created the schedule
-    @Index()
     @Column({ type: 'uuid' })
     facultyId!: string;
 
@@ -31,7 +30,6 @@ export class VivaSchedule {
     faculty!: User;
 
     // Student for whom the schedule is created
-    @Index()
     @Column({ type: 'uuid' })
     studentId!: string;
 
@@ -40,7 +38,6 @@ export class VivaSchedule {
     student!: User;
 
     // Subject for the viva
-    @Index()
     @Column({ type: 'uuid' })
     subjectId!: string;
 
